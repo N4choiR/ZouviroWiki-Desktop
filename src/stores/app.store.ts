@@ -1,4 +1,5 @@
-﻿import { create } from "zustand";
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 type Theme = "light" | "dark" | "system";
 
@@ -9,14 +10,24 @@ interface AppState {
   setTheme: (theme: Theme) => void;
 }
 
-export const useAppStore = create<AppState>((set) => ({
-  sidebarCollapsed: false,
-  theme: "system",
+export const useAppStore = create<AppState>()(
+  persist(
+    (set) => ({
+      sidebarCollapsed: false,
+      theme: "dark",
 
-  toggleSidebar: () =>
-    set((state) => ({
-      sidebarCollapsed: !state.sidebarCollapsed,
-    })),
+      toggleSidebar: () =>
+        set((state) => ({
+          sidebarCollapsed: !state.sidebarCollapsed,
+        })),
 
-  setTheme: (theme) => set({ theme }),
-}));
+      setTheme: (theme) => set({ theme }),
+    }),
+    {
+      name: "zouviro-app-settings",
+      partialize: (state) => ({
+        theme: state.theme,
+      }),
+    }
+  )
+);
