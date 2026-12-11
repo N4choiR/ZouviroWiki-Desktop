@@ -18,7 +18,7 @@ function Sidebar() {
   const navigation = [
     { label: "Explore", icon: Compass, path: "/explore" },
     { label: "My Library", icon: Library, path: "/library" },
-    { label: "Favorites", icon: Star },
+    { label: "Favorites", icon: Star, path: "/favorites" },
   ];
 
   const isSettingsActive = location.pathname === "/settings";
@@ -113,5 +113,6 @@ function Sidebar() {
 }
 
 export default Sidebar;
+
 
 

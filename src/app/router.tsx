@@ -3,6 +3,7 @@ import App from "./App";
 import HomePage from "../features/home/HomePage";
 import ExplorePage from "../features/explore/ExplorePage";
 import MyLibraryPage from "../features/library/MyLibraryPage";
+import FavoritesPage from "../features/favorites/FavoritesPage";
 import SettingsPage from "../features/settings/SettingsPage";
 
 export const router = createBrowserRouter([
@@ -20,6 +21,10 @@ export const router = createBrowserRouter([
       {
         path: "/library",
         element: <MyLibraryPage />,
+      },
+      {
+        path: "/favorites",
+        element: <FavoritesPage />,
       },
       {
         path: "/settings",
