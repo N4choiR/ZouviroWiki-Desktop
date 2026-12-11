@@ -1,10 +1,11 @@
-import { createBrowserRouter } from "react-router-dom";
+﻿import { createBrowserRouter } from "react-router-dom";
 import App from "./App";
 import HomePage from "../features/home/HomePage";
 import ExplorePage from "../features/explore/ExplorePage";
 import MyLibraryPage from "../features/library/MyLibraryPage";
 import FavoritesPage from "../features/favorites/FavoritesPage";
 import SettingsPage from "../features/settings/SettingsPage";
+import WikiPage from "../features/wiki/WikiPage";
 
 export const router = createBrowserRouter([
   {
@@ -30,6 +31,12 @@ export const router = createBrowserRouter([
         path: "/settings",
         element: <SettingsPage />,
       },
+      {
+        path: "/wiki/:wikiId",
+        element: <WikiPage />,
+      },
     ],
   },
 ]);
+
+

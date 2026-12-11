@@ -1,5 +1,5 @@
-import { useNavigate } from "react-router-dom";
-import { Compass, Library, Trash2 } from "lucide-react";
+﻿import { useNavigate } from "react-router-dom";
+import { Compass, Library, Trash2, ExternalLink } from "lucide-react";
 import { useWikiStore } from "../../stores/wiki.store";
 
 function MyLibraryPage() {
@@ -101,13 +101,23 @@ function MyLibraryPage() {
                     Installed
                   </span>
 
-                  <button
-                    onClick={() => handleUninstall(wiki.id, wiki.name)}
-                    className="inline-flex items-center gap-2 rounded-lg border border-red-200 px-3 py-2 text-xs font-medium text-red-600 transition-colors hover:bg-red-50 dark:border-red-900/50 dark:text-red-400 dark:hover:bg-red-500/10"
-                  >
-                    <Trash2 size={14} />
-                    Uninstall
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => navigate(`/wiki/${wiki.id}`)}
+                      className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700"
+                    >
+                      <ExternalLink size={14} />
+                      Open Wiki
+                    </button>
+
+                    <button
+                      onClick={() => handleUninstall(wiki.id, wiki.name)}
+                      className="inline-flex items-center gap-2 rounded-lg border border-red-200 px-3 py-2 text-xs font-medium text-red-600 transition-colors hover:bg-red-50 dark:border-red-900/50 dark:text-red-400 dark:hover:bg-red-500/10"
+                    >
+                      <Trash2 size={14} />
+                      Uninstall
+                    </button>
+                  </div>
                 </div>
               </article>
             ))}
@@ -119,3 +129,5 @@ function MyLibraryPage() {
 }
 
 export default MyLibraryPage;
+
+
