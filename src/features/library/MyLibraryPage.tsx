@@ -1,10 +1,21 @@
 import { useNavigate } from "react-router-dom";
-import { Compass, Library } from "lucide-react";
+import { Compass, Library, Trash2 } from "lucide-react";
 import { useWikiStore } from "../../stores/wiki.store";
 
 function MyLibraryPage() {
   const installedWikis = useWikiStore((state) => state.installedWikis);
+  const removeWiki = useWikiStore((state) => state.removeWiki);
   const navigate = useNavigate();
+
+  const handleUninstall = (id: string, name: string) => {
+    const confirmed = window.confirm(
+      `Are you sure you want to uninstall ${name}?`
+    );
+
+    if (confirmed) {
+      removeWiki(id);
+    }
+  };
 
   return (
     <div className="mx-auto max-w-6xl">
@@ -85,10 +96,18 @@ function MyLibraryPage() {
                   {wiki.description}
                 </p>
 
-                <div className="mt-5 border-t border-gray-100 pt-4 dark:border-gray-800">
+                <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-4 dark:border-gray-800">
                   <span className="text-xs font-medium text-green-600 dark:text-green-400">
                     Installed
                   </span>
+
+                  <button
+                    onClick={() => handleUninstall(wiki.id, wiki.name)}
+                    className="inline-flex items-center gap-2 rounded-lg border border-red-200 px-3 py-2 text-xs font-medium text-red-600 transition-colors hover:bg-red-50 dark:border-red-900/50 dark:text-red-400 dark:hover:bg-red-500/10"
+                  >
+                    <Trash2 size={14} />
+                    Uninstall
+                  </button>
                 </div>
               </article>
             ))}
