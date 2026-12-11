@@ -6,17 +6,22 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useAppStore } from "../../stores/app.store";
 import zouviroLogo from "../../assets/zouviro-logo.webp";
 
 function Sidebar() {
   const { sidebarCollapsed, toggleSidebar } = useAppStore();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const navigation = [
     { label: "Explore", icon: Compass },
     { label: "My Library", icon: Library },
     { label: "Favorites", icon: Star },
   ];
+
+  const isSettingsActive = location.pathname === "/settings";
 
   return (
     <aside
@@ -80,7 +85,13 @@ function Sidebar() {
 
       <div className="border-t border-gray-200 p-3 dark:border-gray-800">
         <button
-          className={`flex items-center rounded-lg text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white ${sidebarCollapsed ? "mx-auto h-10 w-10 justify-center p-0" : "w-full gap-3 px-3 py-2.5"}`}
+          onClick={() => navigate("/settings")}
+          aria-current={isSettingsActive ? "page" : undefined}
+          className={`flex items-center rounded-lg text-sm font-medium transition-colors ${
+            isSettingsActive
+              ? "bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-white"
+              : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+          } ${sidebarCollapsed ? "mx-auto h-10 w-10 justify-center p-0" : "w-full gap-3 px-3 py-2.5"}`}
           title={sidebarCollapsed ? "Settings" : undefined}
         >
           <Settings size={19} className="shrink-0" />
