@@ -17,7 +17,7 @@ function Sidebar() {
 
   const navigation = [
     { label: "Explore", icon: Compass, path: "/explore" },
-    { label: "My Library", icon: Library },
+    { label: "My Library", icon: Library, path: "/library" },
     { label: "Favorites", icon: Star },
   ];
 
@@ -113,3 +113,5 @@ function Sidebar() {
 }
 
 export default Sidebar;
+
+
