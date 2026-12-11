@@ -1,43 +1,109 @@
-﻿import { useNavigate, useParams } from "react-router-dom";
+﻿import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
   BookOpen,
   Crosshair,
   Gamepad2,
   Map,
-  Package,
+  Shield,
 } from "lucide-react";
 import { useWikiStore } from "../../stores/wiki.store";
+import { getContentByCategory } from "./data/wiki-content";
+import type { WikiCategory, WikiCategoryInfo } from "./types";
 
-const sections = [
+const sections: WikiCategoryInfo[] = [
   {
+    id: "map",
     title: "Maps",
     description: "Explore maps, locations, and callouts.",
-    icon: Map,
   },
   {
+    id: "weapon",
     title: "Weapons",
     description: "Learn about weapons and their statistics.",
-    icon: Crosshair,
   },
   {
-    title: "Items",
-    description: "Discover equipment and in-game items.",
-    icon: Package,
+    id: "rank",
+    title: "Ranks",
+    description: "Explore competitive skill groups and ranks.",
   },
   {
+    id: "guide",
     title: "Guides",
     description: "Browse strategies, tips, and tutorials.",
-    icon: BookOpen,
   },
 ];
+
+const sectionIcons = {
+  map: Map,
+  weapon: Crosshair,
+  rank: Shield,
+  guide: BookOpen,
+};
 
 function WikiPage() {
   const { wikiId } = useParams();
   const navigate = useNavigate();
+
   const wiki = useWikiStore((state) =>
     state.installedWikis.find((item) => item.id === wikiId)
   );
+
+  const [counts, setCounts] = useState<Record<WikiCategory, number>>({
+    map: 0,
+    weapon: 0,
+    rank: 0,
+    guide: 0,
+  });
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadCounts() {
+      try {
+        setLoading(true);
+        setError(null);
+
+        const results = await Promise.all(
+          sections.map(async (section) => ({
+            id: section.id,
+            count: (await getContentByCategory(section.id)).length,
+          }))
+        );
+
+        if (!cancelled) {
+          setCounts((current) => ({
+            ...current,
+            ...Object.fromEntries(
+              results.map((item) => [item.id, item.count])
+            ),
+          }));
+        }
+      } catch {
+        if (!cancelled) {
+          setError("Failed to load wiki content. Please try again.");
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    }
+
+    if (wikiId === "counter-strike-2") {
+      void loadCounts();
+    } else {
+      setLoading(false);
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [wikiId]);
 
   if (!wiki) {
     return (
@@ -102,28 +168,44 @@ function WikiPage() {
         </p>
       </div>
 
+      {error && (
+        <div className="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600 dark:border-red-900 dark:bg-red-950/30 dark:text-red-400">
+          {error}
+        </div>
+      )}
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {sections.map((section) => {
-          const Icon = section.icon;
+          const Icon = sectionIcons[section.id];
 
           return (
-            <article
-              key={section.title}
-              className="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900"
+            <button
+              key={section.id}
+              type="button"
+              disabled={loading || Boolean(error) || wikiId !== "counter-strike-2"}
+              onClick={() =>
+                navigate(`/wiki/${wikiId}/${section.id}`)
+              }
+              className="rounded-xl border border-gray-200 bg-white p-5 text-left transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-blue-700"
             >
               <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
                 <Icon size={22} />
               </div>
+
               <h3 className="font-semibold text-gray-900 dark:text-gray-100">
                 {section.title}
               </h3>
+
               <p className="mt-2 text-sm leading-6 text-gray-500 dark:text-gray-400">
                 {section.description}
               </p>
-              <p className="mt-4 text-xs text-gray-400 dark:text-gray-500">
-                Content coming soon
+
+              <p className="mt-4 text-xs font-medium text-blue-600 dark:text-blue-400">
+                {loading
+                  ? "Loading..."
+                  : `${counts[section.id]} items`}
               </p>
-            </article>
+            </button>
           );
         })}
       </div>
@@ -132,3 +214,5 @@ function WikiPage() {
 }
 
 export default WikiPage;
+
+

@@ -6,6 +6,8 @@ import MyLibraryPage from "../features/library/MyLibraryPage";
 import FavoritesPage from "../features/favorites/FavoritesPage";
 import SettingsPage from "../features/settings/SettingsPage";
 import WikiPage from "../features/wiki/WikiPage";
+import CategoryPage from "../features/wiki/CategoryPage";
+import ItemDetailsPage from "../features/wiki/ItemDetailsPage";
 
 export const router = createBrowserRouter([
   {
@@ -35,8 +37,14 @@ export const router = createBrowserRouter([
         path: "/wiki/:wikiId",
         element: <WikiPage />,
       },
+      {
+        path: "/wiki/:wikiId/:category",
+        element: <CategoryPage />,
+      },
+      {
+        path: "/wiki/:wikiId/:category/:itemId",
+        element: <ItemDetailsPage />,
+      },
     ],
   },
 ]);
-
-
