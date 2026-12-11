@@ -1,7 +1,11 @@
-import { Clock3, Gamepad2 } from "lucide-react";
+import { Clock3, Gamepad2, Download, Check } from "lucide-react";
 import { exploreGames } from "./data/games";
+import { useWikiStore } from "../../stores/wiki.store";
 
 function ExplorePage() {
+  const installedWikis = useWikiStore((state) => state.installedWikis);
+  const addWiki = useWikiStore((state) => state.addWiki);
+
   return (
     <div className="mx-auto max-w-6xl">
       <div className="mb-8">
@@ -33,6 +37,9 @@ function ExplorePage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {exploreGames.map((game) => {
           const isAvailable = game.availability === "available";
+          const isInstalled = installedWikis.some(
+            (wiki) => wiki.id === game.id
+          );
 
           return (
             <article
@@ -78,18 +85,50 @@ function ExplorePage() {
 
                 <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-4 dark:border-gray-800">
                   <span className="text-xs font-medium text-gray-400 dark:text-gray-500">
-                    {isAvailable ? "Wiki available" : "In development"}
+                    {isInstalled
+                      ? "Installed"
+                      : isAvailable
+                        ? "Wiki available"
+                        : "In development"}
                   </span>
 
-                  <span
-                    className={`text-xs font-semibold ${
-                      isAvailable
-                        ? "text-green-600 dark:text-green-400"
-                        : "text-gray-400 dark:text-gray-500"
-                    }`}
-                  >
-                    {isAvailable ? "Ready to explore" : "Stay tuned"}
-                  </span>
+                  {isAvailable ? (
+                    <button
+                      onClick={() =>
+                        addWiki({
+                          id: game.id,
+                          name: game.name,
+                          description: game.description,
+                          version: "1.0.0",
+                          icon: game.image,
+                          status: "available",
+                          installedAt: new Date().toISOString(),
+                        })
+                      }
+                      disabled={isInstalled}
+                      className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+                        isInstalled
+                          ? "cursor-default bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-400"
+                          : "bg-blue-600 text-white hover:bg-blue-700"
+                      }`}
+                    >
+                      {isInstalled ? (
+                        <>
+                          <Check size={16} />
+                          Installed
+                        </>
+                      ) : (
+                        <>
+                          <Download size={16} />
+                          Install Wiki
+                        </>
+                      )}
+                    </button>
+                  ) : (
+                    <span className="text-xs font-semibold text-gray-400 dark:text-gray-500">
+                      Stay tuned
+                    </span>
+                  )}
                 </div>
               </div>
             </article>

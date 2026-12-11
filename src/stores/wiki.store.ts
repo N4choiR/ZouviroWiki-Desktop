@@ -1,4 +1,5 @@
-﻿import { create } from "zustand";
+import { create } from "zustand";
+import { persist, createJSONStorage } from "zustand/middleware";
 import type { Wiki } from "../types/wiki";
 
 interface WikiState {
@@ -9,24 +10,34 @@ interface WikiState {
   selectWiki: (id: string | null) => void;
 }
 
-export const useWikiStore = create<WikiState>((set) => ({
-  installedWikis: [],
-  selectedWikiId: null,
+export const useWikiStore = create<WikiState>()(
+  persist(
+    (set) => ({
+      installedWikis: [],
+      selectedWikiId: null,
 
-  addWiki: (wiki) =>
-    set((state) => ({
-      installedWikis: [
-        ...state.installedWikis.filter((item) => item.id !== wiki.id),
-        { ...wiki, status: "installed" },
-      ],
-    })),
+      addWiki: (wiki) =>
+        set((state) => ({
+          installedWikis: [
+            ...state.installedWikis.filter((item) => item.id !== wiki.id),
+            { ...wiki, status: "installed" },
+          ],
+        })),
 
-  removeWiki: (id) =>
-    set((state) => ({
-      installedWikis: state.installedWikis.filter((wiki) => wiki.id !== id),
-      selectedWikiId:
-        state.selectedWikiId === id ? null : state.selectedWikiId,
-    })),
+      removeWiki: (id) =>
+        set((state) => ({
+          installedWikis: state.installedWikis.filter(
+            (wiki) => wiki.id !== id
+          ),
+          selectedWikiId:
+            state.selectedWikiId === id ? null : state.selectedWikiId,
+        })),
 
-  selectWiki: (id) => set({ selectedWikiId: id }),
-}));
+      selectWiki: (id) => set({ selectedWikiId: id }),
+    }),
+    {
+      name: "zouviro-wiki-storage",
+      storage: createJSONStorage(() => localStorage),
+    }
+  )
+);
