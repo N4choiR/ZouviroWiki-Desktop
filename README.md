@@ -1,61 +1,64 @@
-# ZouviroWiki Desktop
+# ZouviroWiki for Desktop
 
-**The desktop experience of ZouviroWiki.**
+[ZouviroWiki](https://github.com/N4choiR/ZouviroWiki-Desktop) is a desktop application dedicated to providing comprehensive and accessible information about video games.
 
-ZouviroWiki Desktop is a modern desktop application built to bring the ZouviroWiki platform to desktop environments.
+It brings the ZouviroWiki experience to desktop environments, providing organized game information through a clean and intuitive interface.
 
-Designed with a clean interface and a modular architecture, it aims to provide a consistent and seamless wiki experience on desktop.
+This repository contains the official source code for ZouviroWiki Desktop.
 
-## Tech Stack
+## Development Status
 
-- **React** — User interface
-- **TypeScript** — Type safety
-- **Tauri 2** — Desktop application framework
-- **Rust** — Native backend
-- **Vite** — Development and build tooling
+**ZouviroWiki Desktop is currently under active development and is not yet complete.**
 
-## Requirements
+Features and functionality are still being implemented, and the application is not ready for its official release.
 
-- Node.js 24+
-- npm
-- Rust and Cargo
-- Microsoft C++ Build Tools
-- Windows SDK
-- WebView2 Runtime
+## Applications
 
-## Getting Started
+ZouviroWiki provides dedicated wiki applications for different games. Each application includes carefully organized content and information specific to its game.
 
-Clone the repository:
+The first application is dedicated to **Counter-Strike 2**.
+
+The desktop and Android versions are designed to maintain consistent wiki content and information.
+
+## Features
+
+- Organized game information and categories.
+- Search through wiki content.
+- Detailed game content and guides.
+- Favorites and personal library.
+- Clean and intuitive desktop interface.
+- Consistent content with the Android version.
+
+## Technology Stack
+
+- React
+- TypeScript
+- Tauri 2
+- Rust
+- Vite
+- Tailwind CSS
+
+## Project Architecture
+
+- `src/` — Application source code.
+- `src/features/wiki/` — Wiki functionality and pages.
+- `src/app/` — Application routing and layout.
+- `public/wikis/` — Wiki content and assets.
+- `src-tauri/` — Native desktop application and configuration.
+
+## Development
+
+The project uses Node.js, npm, and Rust.
+
+To explore and run the source code locally:
 
 ```bash
 git clone https://github.com/N4choiR/ZouviroWiki-Desktop.git
 cd ZouviroWiki-Desktop
-```
-
-Install dependencies:
-
-```bash
 npm install
-```
-
-Run the application in development mode:
-
-```bash
 npm run tauri dev
 ```
 
-## Build
-
-Build the desktop application:
-
-```bash
-npm run tauri build
-```
-
-## Project Status
-
-Early development.
-
 ## License
 
-License information will be added later.
+See the [LICENSE](LICENSE) file for licensing information.
